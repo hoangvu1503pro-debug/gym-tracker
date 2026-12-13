@@ -1,0 +1,17 @@
+<%- include('../partials/top', { title: 'Nhật ký' }) %>
+<h1>Nhật ký tập luyện</h1>
+<form class="toolbar" method="get">
+  <label>Từ ngày<input type="date" name="from" value="<%= from %>"></label>
+  <label>Đến ngày<input type="date" name="to" value="<%= to %>"></label>
+  <button>Lọc</button>
+</form>
+<div class="card">
+  <% if (!sessions.length) { %><p class="muted">Chưa có buổi tập nào. <a href="/workouts">Bắt đầu buổi đầu tiên</a></p><% } %>
+  <% sessions.forEach((s) => { %>
+    <a class="item" href="/history/<%= s.id %>">
+      <div><b><%= s.title %></b><small><%= dayName(s.started_at.slice(0, 10)) %>, <%= vn(s.started_at) %> · <%= s.minutes %> phút · <%= s.set_count %> hiệp · <%= Math.round(s.volume).toLocaleString('vi-VN') %> kg</small></div>
+      <span>›</span>
+    </a>
+  <% }) %>
+</div>
+<%- include('../partials/bottom') %>

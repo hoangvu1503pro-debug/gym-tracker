@@ -1,0 +1,47 @@
+<%- include('../partials/top', { title: 'Thống kê' }) %>
+<h1>Thống kê và tiến độ</h1>
+<section class="stats">
+  <div class="card"><span>Chuỗi ngày tập</span><strong><%= streak %></strong><small>ngày liên tiếp</small></div>
+  <div class="card"><span>Mục tiêu cân nặng</span><strong><%= goalPercent === null ? '—' : goalPercent + '%' %></strong><small><%= user.target_weight_kg ? 'Đích ' + user.target_weight_kg + ' kg' : 'Đặt trong Cài đặt' %></small></div>
+</section>
+<form class="card row" method="post" action="/progress">
+  <label>Ngày<input type="date" name="recorded_on" value="<%= today() %>" max="<%= today() %>" required></label>
+  <label>Cân nặng (kg)<input type="number" name="weight_kg" step="0.1" min="20" max="400" required></label>
+  <label>% mỡ<input type="number" name="body_fat" step="0.1" min="1" max="70"></label>
+  <label>Eo (cm)<input type="number" name="waist_cm" step="0.1" min="30" max="250"></label>
+  <button>Lưu chỉ số</button>
+</form>
+<section class="two">
+  <% [['line', 'Cân nặng (kg)', weights.map((w) => vn(w.recorded_on).slice(0, 5)), weights.map((w) => w.weight_kg)],
+      ['bar', 'Số buổi mỗi tuần', weekly.map((w) => w.label), weekly.map((w) => w.sessions)],
+      ['line', 'Tổng khối lượng tạ (kg)', weekly.map((w) => w.label), weekly.map((w) => w.volume)],
+      ['bar', 'Thời gian tập (phút)', weekly.map((w) => w.label), weekly.map((w) => w.minutes)]].forEach(([type, label, x, y]) => { %>
+    <div class="card"><h2><%= label %></h2><canvas data-chart="<%= type %>" data-label="<%= label %>" data-x="<%= JSON.stringify(x) %>" data-y="<%= JSON.stringify(y) %>"></canvas></div>
+  <% }) %>
+</section>
+<div class="card">
+  <h2>Thành tích cá nhân</h2>
+  <% if (!records.length) { %><p class="muted">Chưa có dữ liệu.</p><% } else { %>
+    <table><tr><th>Bài tập</th><th>Tạ nặng nhất</th><th>Số lần cao nhất</th><th>1RM ước tính</th></tr>
+      <% records.forEach((r) => { %><tr><td><%= r.name %></td><td><%= r.max_weight %> kg</td><td><%= r.max_reps %></td><td><%= Number(r.est_1rm) ? Math.round(r.est_1rm) + ' kg' : '—' %></td></tr><% }) %>
+    </table>
+  <% } %>
+</div>
+<div class="card">
+  <h2>Phục hồi nhóm cơ</h2>
+  <ul class="list"><% recovery.forEach((r) => { %><li><%= r.muscle_group %><span class="<%= r.hours < 48 ? 'warn' : 'ok' %>"><%= r.hours < 48 ? 'Đang phục hồi' : 'Sẵn sàng' %> · <%= r.hours < 24 ? r.hours + ' giờ trước' : Math.floor(r.hours / 24) + ' ngày trước' %></span></li><% }) %></ul>
+  <p class="muted">Mốc 48 giờ chỉ là ước lượng tham khảo.</p>
+</div>
+<% if (weights.length) { %>
+<div class="card">
+  <h2>Lịch sử chỉ số</h2>
+  <table><tr><th>Ngày</th><th>Cân nặng</th><th>% mỡ</th><th>Eo</th><th></th></tr>
+    <% [...weights].reverse().forEach((w) => { %>
+      <tr><td><%= vn(w.recorded_on) %></td><td><%= w.weight_kg %></td><td><%= w.body_fat ?? '—' %></td><td><%= w.waist_cm ?? '—' %></td>
+      <td><form method="post" action="/progress/<%= w.id %>/delete" data-confirm="Xóa chỉ số này?"><button class="icon" aria-label="Xóa">✕</button></form></td></tr>
+    <% }) %>
+  </table>
+</div>
+<% } %>
+<script src="/vendor/chart.umd.js"></script>
+<%- include('../partials/bottom') %>

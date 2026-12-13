@@ -1,0 +1,35 @@
+<%- include('../partials/top', { title: 'Lịch tập' }) %>
+<header class="head"><h1>Lịch tập</h1><a class="btn" href="/schedules/new?date=<%= date %>">+ Tạo lịch</a></header>
+<div class="toolbar">
+  <div class="tabs">
+    <% [['day', 'Ngày'], ['week', 'Tuần'], ['month', 'Tháng']].forEach(([v, label]) => { %>
+      <a class="<%= view === v ? 'active' : '' %>" href="/schedules?view=<%= v %>&date=<%= date %>"><%= label %></a>
+    <% }) %>
+  </div>
+  <div class="tabs">
+    <a href="/schedules?view=<%= view %>&date=<%= prev %>">‹ Trước</a>
+    <a href="/schedules?view=<%= view %>">Hôm nay</a>
+    <a href="/schedules?view=<%= view %>&date=<%= next %>">Sau ›</a>
+  </div>
+</div>
+<% if (view === 'month') { %>
+  <h2>Tháng <%= date.slice(5, 7) %>/<%= date.slice(0, 4) %></h2>
+  <div class="month">
+    <% ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].forEach((n) => { %><b><%= n %></b><% }) %>
+    <% days.forEach((day) => { %>
+      <a href="/schedules?view=day&date=<%= day.date %>" class="<%= day.date === today() ? 'today' : '' %> <%= day.date.slice(0, 7) !== date.slice(0, 7) ? 'other' : '' %>">
+        <span><%= Number(day.date.slice(8)) %></span>
+        <% day.items.forEach((s) => { %><em class="<%= s.status %>"><%= s.title %></em><% }) %>
+      </a>
+    <% }) %>
+  </div>
+<% } else { %>
+  <% days.forEach((day) => { %>
+    <div class="card <%= day.date === today() ? 'today' : '' %>">
+      <h2><%= dayName(day.date) %> <span class="muted"><%= vn(day.date) %></span></h2>
+      <% if (!day.items.length) { %><p class="muted">Nghỉ</p><% } %>
+      <% day.items.forEach((s) => { %><%- include('../partials/schedule', { s }) %><% }) %>
+    </div>
+  <% }) %>
+<% } %>
+<%- include('../partials/bottom') %>

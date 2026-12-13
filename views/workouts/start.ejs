@@ -1,0 +1,18 @@
+<%- include('../partials/top', { title: 'Theo dõi tập' }) %>
+<h1>Bắt đầu buổi tập</h1>
+<div class="card">
+  <h2>Theo lịch 7 ngày tới</h2>
+  <% if (!upcoming.length) { %><p class="muted">Chưa có lịch nào.</p><% } %>
+  <% upcoming.forEach((s) => { %>
+    <div class="item">
+      <div><b><%= s.title %></b><small><%= dayName(s.workout_date) %>, <%= vn(s.workout_date) %> · <%= s.exercise_count %> bài</small></div>
+      <form method="post" action="/workouts/start"><input type="hidden" name="schedule_id" value="<%= s.id %>"><button>Bắt đầu</button></form>
+    </div>
+  <% }) %>
+</div>
+<form class="card" method="post" action="/workouts/start">
+  <h2>Tập tự do</h2>
+  <label>Tên buổi tập<input name="title" placeholder="VD: Tập tay"></label>
+  <button>Bắt đầu</button>
+</form>
+<%- include('../partials/bottom') %>

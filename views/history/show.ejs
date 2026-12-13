@@ -1,0 +1,15 @@
+<%- include('../partials/top', { title: session.title }) %>
+<header class="head">
+  <div><h1><%= session.title %></h1><p class="muted"><%= vn(session.started_at) %> · <%= session.started_at.slice(11, 16) %><%= session.ended_at ? '–' + session.ended_at.slice(11, 16) : '' %> · Tổng <%= Math.round(volume).toLocaleString('vi-VN') %> kg</p></div>
+  <a class="btn ghost" href="/history">‹ Nhật ký</a>
+</header>
+<% Object.entries(groups).forEach(([name, sets]) => { %>
+  <div class="card"><h2><%= name %></h2>
+    <table><tr><th>Hiệp</th><th>Trọng lượng</th><th>Số lần</th><th>Nghỉ</th></tr>
+      <% sets.forEach((s, i) => { %><tr><td><%= i + 1 %></td><td><%= s.weight_kg %> kg</td><td><%= s.reps %></td><td><%= s.rest_seconds %>s</td></tr><% }) %>
+    </table>
+  </div>
+<% }) %>
+<div class="card"><h2>Ghi chú</h2><p><%= session.note || 'Không có ghi chú.' %></p></div>
+<form method="post" action="/history/<%= session.id %>/delete" data-confirm="Xóa buổi tập này khỏi nhật ký?"><button class="ghost">Xóa buổi tập</button></form>
+<%- include('../partials/bottom') %>

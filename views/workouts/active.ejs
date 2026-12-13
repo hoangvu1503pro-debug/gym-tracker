@@ -1,0 +1,41 @@
+<%- include('../partials/top', { title: 'Đang tập' }) %>
+<header class="head">
+  <div><h1><%= session.title %></h1><p class="muted">Bắt đầu lúc <%= session.started_at.slice(11, 16) %> · <%= vn(session.started_at) %></p></div>
+</header>
+<div class="card timer">
+  <span>Đồng hồ nghỉ</span><strong id="clock">00:00</strong>
+  <div class="actions">
+    <% [60, 90, 120].forEach((s) => { %><button type="button" class="ghost" data-rest="<%= s %>"><%= s %>s</button><% }) %>
+    <button type="button" class="ghost" data-rest="0">Dừng</button>
+  </div>
+</div>
+<% blocks.forEach((b) => { %>
+  <div class="card" id="ex-<%= b.exercise.id %>">
+    <h2><%= b.exercise.name %> <span class="muted">mục tiêu <%= b.target.sets %> × <%= b.target.reps %></span></h2>
+    <% if (b.last.length) { %><p class="muted">Lần trước: <%= b.last.map((s) => s.weight_kg + 'kg×' + s.reps).join(', ') %></p><% } %>
+    <% if (b.suggestion) { %><p class="tip">Gợi ý hôm nay: <%= b.suggestion %> kg</p><% } %>
+    <% b.done.forEach((s, i) => { %>
+      <div class="item">
+        <div><b>Hiệp <%= i + 1 %></b><small><%= s.weight_kg %> kg × <%= s.reps %> lần · nghỉ <%= s.rest_seconds %>s</small></div>
+        <form method="post" action="/workouts/sets/<%= s.id %>/delete"><button class="icon" aria-label="Xóa hiệp">✕</button></form>
+      </div>
+    <% }) %>
+    <form class="row" method="post" action="/workouts/sets">
+      <input type="hidden" name="exercise_id" value="<%= b.exercise.id %>">
+      <label>Kg<input type="number" name="weight_kg" step="0.25" min="0" max="1000" value="<%= b.weight %>"></label>
+      <label>Số lần<input type="number" name="reps" min="1" max="1000" value="<%= b.target.reps %>" required></label>
+      <label>Nghỉ (giây)<input type="number" name="rest_seconds" min="0" max="900" value="90"></label>
+      <button>+ Hiệp</button>
+    </form>
+  </div>
+<% }) %>
+<form class="card toolbar" method="get" action="/workouts">
+  <select name="add" aria-label="Chọn bài tập"><% exercises.forEach((e) => { %><option value="<%= e.id %>"><%= e.muscle_group %> – <%= e.name %></option><% }) %></select>
+  <button class="ghost">+ Thêm bài</button>
+</form>
+<form class="card" method="post" action="/workouts/finish">
+  <label>Ghi chú buổi tập<textarea name="note" rows="3" placeholder="Hôm nay cảm thấy..."></textarea></label>
+  <button>Kết thúc và lưu</button>
+</form>
+<form method="post" action="/workouts/cancel" data-confirm="Hủy buổi tập? Các hiệp đã ghi sẽ mất."><button class="ghost">Hủy buổi tập</button></form>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,6 @@
+<div class="row">
+  <label>Bài tập<select name="exercise_id"><% exercises.forEach((e) => { %><option value="<%= e.id %>" <%= e.id === r.exercise_id ? 'selected' : '' %>><%= e.muscle_group %> – <%= e.name %></option><% }) %></select></label>
+  <label>Hiệp<input type="number" name="sets" min="1" max="50" value="<%= r.sets %>"></label>
+  <label>Số lần<input type="number" name="reps" min="1" max="1000" value="<%= r.reps %>"></label>
+  <button type="button" class="icon remove-row" aria-label="Bỏ bài">✕</button>
+</div>

@@ -1,0 +1,17 @@
+<%- include('../partials/top', { title: exercise.id ? 'Sửa bài tập' : 'Thêm bài tập' }) %>
+<h1><%= exercise.id ? 'Sửa bài tập' : 'Thêm bài tập' %></h1>
+<% if (error) { %><p class="alert"><%= error %></p><% } %>
+<form class="card" method="post" action="/exercises<%= exercise.id ? '/' + exercise.id : '' %>">
+  <div class="grid">
+    <label>Tên bài tập<input name="name" value="<%= exercise.name || '' %>" required></label>
+    <label>Nhóm cơ chính<select name="muscle_group"><% MUSCLES.forEach((m) => { %><option <%= m === exercise.muscle_group ? 'selected' : '' %>><%= m %></option><% }) %></select></label>
+    <label>Nhóm cơ phụ<input name="secondary_muscle" value="<%= exercise.secondary_muscle || '' %>"></label>
+    <label>Dụng cụ<input name="equipment" value="<%= exercise.equipment || '' %>"></label>
+    <label>Số hiệp đề xuất<input type="number" name="suggested_sets" min="1" value="<%= exercise.suggested_sets || 3 %>"></label>
+    <label>Số lần đề xuất<input type="number" name="suggested_reps" min="1" value="<%= exercise.suggested_reps || 10 %>"></label>
+  </div>
+  <label>Link ảnh hoặc video (http...)<input type="url" name="media_url" value="<%= exercise.media_url || '' %>"></label>
+  <label>Hướng dẫn thực hiện<textarea name="instructions" rows="4"><%= exercise.instructions || '' %></textarea></label>
+  <div class="actions"><button>Lưu</button><a class="btn ghost" href="/exercises">Hủy</a></div>
+</form>
+<%- include('../partials/bottom') %>

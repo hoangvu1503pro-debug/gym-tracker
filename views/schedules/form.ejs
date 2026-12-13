@@ -1,0 +1,21 @@
+<%- include('../partials/top', { title: schedule.id ? 'Sửa lịch' : 'Tạo lịch' }) %>
+<h1><%= schedule.id ? 'Sửa lịch tập' : 'Tạo lịch tập' %></h1>
+<% if (error) { %><p class="alert"><%= error %></p><% } %>
+<form class="card" method="post" action="/schedules<%= schedule.id ? '/' + schedule.id : '' %>">
+  <div class="grid">
+    <label>Tên lịch<input name="title" value="<%= schedule.title || '' %>" placeholder="VD: Push – Ngực, vai, tay sau" required></label>
+    <label>Nhóm cơ<input name="muscle_group" value="<%= schedule.muscle_group || '' %>" placeholder="VD: Ngực, vai"></label>
+    <label>Ngày tập<input type="date" name="workout_date" value="<%= schedule.workout_date %>" required></label>
+    <label>Bắt đầu<input type="time" name="start_time" value="<%= (schedule.start_time || '').slice(0, 5) %>"></label>
+    <label>Kết thúc<input type="time" name="end_time" value="<%= (schedule.end_time || '').slice(0, 5) %>"></label>
+    <% if (!schedule.id) { %><label>Lặp lại hằng tuần (số tuần)<input type="number" name="repeat_weeks" min="1" max="12" value="1"></label><% } %>
+  </div>
+  <h2>Bài tập trong lịch</h2>
+  <div id="rows">
+    <% rows.forEach((r) => { %><%- include('../partials/row', { exercises, r }) %><% }) %>
+  </div>
+  <template id="row"><%- include('../partials/row', { exercises, r: { sets: 3, reps: 10 } }) %></template>
+  <button type="button" class="ghost" id="add-row">+ Thêm bài tập</button>
+  <div class="actions"><button>Lưu lịch</button><a class="btn ghost" href="/schedules">Hủy</a></div>
+</form>
+<%- include('../partials/bottom') %>

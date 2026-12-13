@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Gym Tracker</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<% if (user) { %>
+<aside class="sidebar">
+  <div class="brand">GYM <span>TRACKER</span></div>
+  <nav>
+    <% [['/', 'Tổng quan'], ['/schedules', 'Lịch tập'], ['/exercises', 'Bài tập'], ['/workouts', 'Theo dõi tập'], ['/progress', 'Thống kê'], ['/history', 'Nhật ký'], ['/notifications', 'Thông báo'], ['/settings', 'Cài đặt']].forEach(([url, label]) => { %>
+      <a href="<%= url %>" class="<%= (url === '/' ? path === '/' : path.startsWith(url)) ? 'active' : '' %>"><%= label %><% if (url === '/notifications' && unread) { %> <b class="badge"><%= unread %></b><% } %></a>
+    <% }) %>
+  </nav>
+  <form method="post" action="/logout"><button class="ghost">Đăng xuất</button></form>
+</aside>
+<% } %>
+<main class="<%= user ? '' : 'auth' %>">

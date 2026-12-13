@@ -1,0 +1,18 @@
+<%- include('../partials/top', { title: 'Bài tập' }) %>
+<header class="head"><h1>Thư viện bài tập</h1><a class="btn" href="/exercises/new">+ Thêm bài tập</a></header>
+<form class="toolbar" method="get">
+  <input name="q" value="<%= q %>" placeholder="Tìm bài tập..." aria-label="Tìm bài tập">
+  <select name="muscle" aria-label="Nhóm cơ"><option value="">Tất cả nhóm cơ</option><% MUSCLES.forEach((m) => { %><option <%= m === muscle ? 'selected' : '' %>><%= m %></option><% }) %></select>
+  <button>Lọc</button>
+</form>
+<% if (!exercises.length) { %><p class="muted">Không tìm thấy bài tập phù hợp.</p><% } %>
+<section class="cards">
+  <% exercises.forEach((e) => { %>
+    <a class="card" href="/exercises/<%= e.id %>">
+      <span class="tag"><%= e.muscle_group %></span>
+      <h2><%= e.name %></h2>
+      <p class="muted"><%= e.equipment || 'Không cần dụng cụ' %> · <%= e.suggested_sets %> × <%= e.suggested_reps %></p>
+    </a>
+  <% }) %>
+</section>
+<%- include('../partials/bottom') %>

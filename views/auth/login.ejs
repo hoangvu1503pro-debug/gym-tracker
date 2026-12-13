@@ -1,0 +1,11 @@
+<%- include('../partials/top', { title: 'Đăng nhập' }) %>
+<form class="card" method="post" action="/login">
+  <div class="brand">GYM <span>TRACKER</span></div>
+  <h1>Đăng nhập</h1>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <label>Email<input type="email" name="email" value="<%= values.email || '' %>" required></label>
+  <label>Mật khẩu<input type="password" name="password" required></label>
+  <button>Đăng nhập</button>
+  <p class="muted">Chưa có tài khoản? <a href="/register">Đăng ký</a></p>
+</form>
+<%- include('../partials/bottom') %>

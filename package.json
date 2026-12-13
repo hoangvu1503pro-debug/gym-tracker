@@ -1,0 +1,25 @@
+{
+  "name": "gym-tracker",
+  "version": "1.0.0",
+  "description": "Website quản lý lịch tập Gym cá nhân",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "db:init": "node database/init.js",
+    "db:demo": "node database/demo.js"
+  },
+  "engines": {
+    "node": ">=18.18"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "chart.js": "^4.6.3",
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.6"
+  }
+}

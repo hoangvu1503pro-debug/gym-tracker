@@ -1,0 +1,26 @@
+<%- include('../partials/top', { title: exercise.name }) %>
+<header class="head"><h1><%= exercise.name %></h1><a class="btn ghost" href="/exercises">‹ Thư viện</a></header>
+<div class="card">
+  <% if (exercise.media_url && /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(exercise.media_url)) { %><img class="media" src="<%= exercise.media_url %>" alt="Minh họa <%= exercise.name %>">
+  <% } else if (exercise.media_url) { %><p><a href="<%= exercise.media_url %>" target="_blank" rel="noopener">▶ Xem video minh họa</a></p>
+  <% } else { %><p><a href="https://www.youtube.com/results?search_query=<%= encodeURIComponent(exercise.name + ' form') %>" target="_blank" rel="noopener">▶ Tìm video minh họa trên YouTube</a></p><% } %>
+  <ul class="list">
+    <li>Nhóm cơ chính<span><%= exercise.muscle_group %></span></li>
+    <li>Nhóm cơ phụ<span><%= exercise.secondary_muscle || '—' %></span></li>
+    <li>Dụng cụ<span><%= exercise.equipment || 'Không cần' %></span></li>
+    <li>Đề xuất<span><%= exercise.suggested_sets %> hiệp × <%= exercise.suggested_reps %> lần</span></li>
+  </ul>
+  <h2>Hướng dẫn</h2>
+  <p><%= exercise.instructions || 'Chưa có hướng dẫn.' %></p>
+  <% if (exercise.user_id === user.id) { %>
+    <div class="actions">
+      <a class="btn" href="/exercises/<%= exercise.id %>/edit">Sửa</a>
+      <form method="post" action="/exercises/<%= exercise.id %>/delete" data-confirm="Xóa bài này? Các hiệp đã ghi của bài cũng bị xóa."><button class="ghost">Xóa</button></form>
+    </div>
+  <% } %>
+</div>
+<div class="card">
+  <h2>Bài thay thế cùng nhóm cơ</h2>
+  <ul class="list"><% substitutes.forEach((e) => { %><li><a href="/exercises/<%= e.id %>"><%= e.name %></a><span><%= e.equipment %></span></li><% }) %></ul>
+</div>
+<%- include('../partials/bottom') %>

@@ -1,0 +1,14 @@
+<div class="item <%= s.status %>">
+  <div>
+    <b><%= s.title %></b>
+    <small><%= s.start_time ? s.start_time.slice(0, 5) : '' %><%= s.end_time ? '–' + s.end_time.slice(0, 5) : '' %> · <%= s.muscle_group || 'Chung' %> · <%= s.exercise_count %> bài</small>
+    <small class="tag"><%= { planned: 'Chưa tập', done: 'Hoàn thành', missed: 'Bỏ lỡ' }[s.status] %></small>
+  </div>
+  <div class="actions">
+    <% [['done', '✓', 'Hoàn thành'], ['missed', '✕', 'Bỏ lỡ'], ['planned', '↺', 'Đặt lại']].filter((a) => a[0] !== s.status).forEach(([value, icon, label]) => { %>
+      <form method="post" action="/schedules/<%= s.id %>/status"><button class="icon" name="status" value="<%= value %>" title="<%= label %>" aria-label="<%= label %>"><%= icon %></button></form>
+    <% }) %>
+    <a class="icon" href="/schedules/<%= s.id %>/edit" title="Sửa" aria-label="Sửa">✎</a>
+    <form method="post" action="/schedules/<%= s.id %>/delete" data-confirm="Xóa lịch tập này?"><button class="icon" title="Xóa" aria-label="Xóa">🗑</button></form>
+  </div>
+</div>

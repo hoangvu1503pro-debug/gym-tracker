@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const c = require('../controllers/scheduleController');
+router.get('/', c.index);
+router.get('/new', c.newForm);
+router.post('/', c.save);
+router.get('/:id/edit', c.editForm);
+router.post('/:id', c.save);
+router.post('/:id/status', c.status);
+router.post('/:id/delete', c.remove);
+module.exports = router;

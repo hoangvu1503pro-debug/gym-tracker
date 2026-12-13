@@ -1,0 +1,15 @@
+<%- include('../partials/top', { title: 'Thông báo' }) %>
+<header class="head">
+  <h1>Thông báo</h1>
+  <div class="actions">
+    <button type="button" class="ghost" id="allow-notify">Bật nhắc trên trình duyệt</button>
+    <form method="post" action="/notifications/read"><button>Đánh dấu đã đọc</button></form>
+  </div>
+</header>
+<div class="card">
+  <% if (!items.length) { %><p class="muted">Chưa có thông báo.</p><% } %>
+  <% items.forEach((n) => { %>
+    <div class="item <%= n.is_read ? 'read' : '' %>"><div><b><%= n.message %></b><small><%= vn(n.created_at) %></small></div></div>
+  <% }) %>
+</div>
+<%- include('../partials/bottom') %>

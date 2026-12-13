@@ -1,0 +1,40 @@
+<%- include('../partials/top', { title: 'Tổng quan' }) %>
+<header class="head">
+  <div><h1>Xin chào, <%= user.name %> 👋</h1><p class="muted"><%= dayName(today()) %>, <%= vn(today()) %> · Mục tiêu: <%= user.goal %></p></div>
+  <a class="btn" href="/workouts"><%= active ? 'Tiếp tục buổi tập' : 'Bắt đầu tập' %></a>
+</header>
+
+<section class="stats">
+  <div class="card"><span>Đã tập tuần này</span><strong><%= done %>/<%= user.weekly_goal %></strong><small>Còn <%= remaining %> buổi trong lịch</small></div>
+  <div class="card"><span>Thời gian tập</span><strong><%= (minutes / 60).toFixed(1) %> giờ</strong><small>Trong tuần này</small></div>
+  <div class="card"><span>Calo tiêu thụ</span><strong><%= calories.toLocaleString('vi-VN') %></strong><small>kcal (ước tính)</small></div>
+  <div class="card"><span>Cân nặng</span><strong><%= weight ? weight + ' kg' : '—' %></strong><small>Chuỗi tập: <%= streak %> ngày</small></div>
+</section>
+
+<div class="card">
+  <h2>Tiến độ mục tiêu tuần</h2>
+  <div class="bar"><i style="width:<%= percent %>%"></i></div>
+  <p class="muted"><%= percent %>% hoàn thành</p>
+</div>
+
+<section class="two">
+  <div class="card">
+    <h2>Lịch tập hôm nay</h2>
+    <% if (!todays.length) { %><p class="muted">Hôm nay là ngày nghỉ. <a href="/schedules/new">Thêm lịch</a></p><% } %>
+    <% todays.forEach((s) => { %><%- include('../partials/schedule', { s }) %><% }) %>
+  </div>
+  <div class="card">
+    <h2>Buổi tiếp theo</h2>
+    <% if (next) { %>
+      <p><b><%= next.title %></b><br><span class="muted"><%= dayName(next.workout_date) %>, <%= vn(next.workout_date) %></span></p>
+      <ul class="list"><% nextExercises.forEach((e) => { %><li><%= e.name %><span><%= e.sets %> × <%= e.reps %></span></li><% }) %></ul>
+    <% } else { %><p class="muted">Chưa có lịch sắp tới.</p><% } %>
+  </div>
+</section>
+
+<div class="card">
+  <h2>Số buổi tập 8 tuần gần đây</h2>
+  <canvas data-chart="bar" data-label="Buổi tập" data-x="<%= JSON.stringify(weekly.map((w) => w.label)) %>" data-y="<%= JSON.stringify(weekly.map((w) => w.sessions)) %>"></canvas>
+</div>
+<script src="/vendor/chart.umd.js"></script>
+<%- include('../partials/bottom') %>

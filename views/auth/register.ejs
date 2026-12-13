@@ -1,0 +1,12 @@
+<%- include('../partials/top', { title: 'Đăng ký' }) %>
+<form class="card" method="post" action="/register">
+  <div class="brand">GYM <span>TRACKER</span></div>
+  <h1>Tạo tài khoản</h1>
+  <% if (error) { %><p class="alert"><%= error %></p><% } %>
+  <label>Họ tên<input name="name" value="<%= values.name || '' %>" required></label>
+  <label>Email<input type="email" name="email" value="<%= values.email || '' %>" required></label>
+  <label>Mật khẩu (từ 6 ký tự)<input type="password" name="password" minlength="6" required></label>
+  <button>Đăng ký</button>
+  <p class="muted">Đã có tài khoản? <a href="/login">Đăng nhập</a></p>
+</form>
+<%- include('../partials/bottom') %>
